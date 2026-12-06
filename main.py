@@ -1,7 +1,7 @@
 #CLI entry point for the one-idea-three-post application. Parses command-line arguments, generates social media drafts, validates them, and saves the results to a JSON file.
 import argparse
 import json
-import logging
+import logging 
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -40,6 +40,7 @@ def main():
         "instagram": posts["instagram"],
     }
 
+    #Ensure the output directory exists and write the result to the specified JSON file
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")

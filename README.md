@@ -2,7 +2,7 @@
 
 A Python CLI that turns one idea and tone into LinkedIn, X, and Instagram drafts using a three-provider LLM fallback chain.
 
-Gemini → Groq → Nvidia
+*Gemini → Groq → Nvidia*
 
 ## Quick start (Windows PowerShell)
 

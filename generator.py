@@ -20,6 +20,7 @@ class AllProvidersFailed(RuntimeError):
 def generate_posts(idea: str, tone: str):
     failures = []
 
+    # Iterate through each provider in order and attempt to generate posts.
     for index, (provider_name, generate) in enumerate(PROVIDERS):
         try:
             logger.info("Trying %s...", provider_name)
@@ -35,6 +36,7 @@ def generate_posts(idea: str, tone: str):
             failures.append(message)
             logger.warning("%s failed. Moving to next provider.", provider_name)
 
+    # If all providers fail, raise an exception with details of each failure.
     details = "\n".join(f"- {item}" for item in failures)
     raise AllProvidersFailed(
         "All LLM providers failed. Check API keys, model availability, quota, "

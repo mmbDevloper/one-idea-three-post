@@ -1,3 +1,4 @@
+# This file lists the dependencies for the project. It is used by pip to install the required packages.
 google-genai>=1.0.0
 openai>=1.0.0
 python-dotenv>=1.0.0

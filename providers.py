@@ -1,6 +1,6 @@
 #LLM provider configuration and orchestration for the one-idea-three-post application. Supports Gemini, Groq, and Nvidia providers with automatic fallback.
 import os
-from config import GEMINI_MODEL, GROQ_MODEL, NVIDIA_MODEL, REQUEST_TIMEOUT
+from config import GEMINI_MODEL, GROQ_MODEL, NVIDIA_MODEL, REQUEST_TIMEOUT #import the model constants and request timeout from config.py
 from prompts import SYSTEM_PROMPT, build_prompt #import the SYSTEM_PROMPT and build_prompt function from prompts.py
 
 #function to generate social media drafts using the Gemini provider

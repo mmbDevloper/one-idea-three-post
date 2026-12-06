@@ -3,6 +3,7 @@ import json
 
 REQUIRED_FIELDS = {"linkedin", "x", "instagram"}
 
+#class to handle validation errors when the generated content does not meet the required format and constraints.
 class OutputValidationError(ValueError):
     """Raised when generated content does not meet the the required format and constraints."""
 
@@ -20,6 +21,7 @@ def validate_posts(posts: dict) -> None:
     if not isinstance(posts, dict):
         raise OutputValidationError("Output must be a JSON object.")
 
+    #Check that the output contains exactly the required fields and that each field is a non-empty string.
     if set(posts.keys()) != REQUIRED_FIELDS:
         missing = REQUIRED_FIELDS - set(posts.keys())
         extra = set(posts.keys()) - REQUIRED_FIELDS
